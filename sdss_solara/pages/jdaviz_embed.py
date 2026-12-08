@@ -290,9 +290,10 @@ def load_data(app: Application, filename: str, resize: bool = False):
         smart_resize(app)
 
     # load BHM model spectra
-    if label.startswith("spec-"):
+    specformat = get_specformat(filename)
+    if label.startswith("spec-") and specformat == "SDSS-V spec":
         try:
-            s = Spectrum.read(filename, format=get_specformat(filename), model=True)
+            s = Spectrum.read(filename, format=specformat, model=True)
             fmt = '1D Spectrum'
             ldr.object = s
             ldr.format = fmt
