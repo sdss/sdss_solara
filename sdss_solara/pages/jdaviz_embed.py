@@ -289,6 +289,18 @@ def load_data(app: Application, filename: str, resize: bool = False):
     if resize:
         smart_resize(app)
 
+    # load BHM model spectra
+    if label.startswith("spec-"):
+        try:
+            s = Spectrum.read(filename, format=get_specformat(filename), model=True)
+            fmt = '1D Spectrum'
+            ldr.object = s
+            ldr.format = fmt
+            ldr.importer.data_label = f"model-{label}"
+            ldr.load()
+        except Exception as e:
+            print(f"Failed to load model spectrum for {label}: {e}")
+
 
 @solara.component
 def DataLoader():
