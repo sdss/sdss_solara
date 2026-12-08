@@ -335,8 +335,8 @@ def smart_resize(specviz):
     # adjust plot y limits to 99th percentile
     scale = 1.5
     plot_options = specviz.plugins["Plot Options"]
-    plot_options.y_min.value = np.nanpercentile(spec.flux, 1).value * scale
-    plot_options.y_max.value = np.nanpercentile(spec.flux, 99).value * scale
+    plot_options.y_min.value = (np.nanpercentile(spec.flux, 1).value * scale).tolist()
+    plot_options.y_max.value = (np.nanpercentile(spec.flux, 99).value * scale).tolist()
 
 
 def load_app():
