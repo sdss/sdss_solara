@@ -28,7 +28,7 @@ dependencies = [
   "sdss_explorer@git+https://github.com/sdss/explorer.git@main",
   "photutils>1.13",
   "jdaviz==4.5.2",
-  "specutils>=2.4.0",
+  "specutils>=2.5.0",
 ]
 
 [project.optional-dependencies]

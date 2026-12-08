@@ -289,6 +289,19 @@ def load_data(app: Application, filename: str, resize: bool = False):
     if resize:
         smart_resize(app)
 
+    # load BHM model spectra
+    specformat = get_specformat(filename)
+    if label.startswith("spec-") and specformat == "SDSS-V spec":
+        try:
+            s = Spectrum.read(filename, format=specformat, model=True)
+            fmt = '1D Spectrum'
+            ldr.object = s
+            ldr.format = fmt
+            ldr.importer.data_label = f"model-{label}"
+            ldr.load()
+        except Exception as e:
+            print(f"Failed to load model spectrum for {label}: {e}")
+
 
 @solara.component
 def DataLoader():
@@ -335,8 +348,8 @@ def smart_resize(specviz):
     # adjust plot y limits to 99th percentile
     scale = 1.5
     plot_options = specviz.plugins["Plot Options"]
-    plot_options.y_min.value = np.nanpercentile(spec.flux, 1).value * scale
-    plot_options.y_max.value = np.nanpercentile(spec.flux, 99).value * scale
+    plot_options.y_min.value = (np.nanpercentile(spec.flux, 1).value * scale).tolist()
+    plot_options.y_max.value = (np.nanpercentile(spec.flux, 99).value * scale).tolist()
 
 
 def load_app():
